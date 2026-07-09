@@ -1,0 +1,51 @@
+{
+  "routes": [
+    {
+      "name": "device-50",
+      "listen": {
+        "host": "0.0.0.0",
+        "port": 1502
+      },
+      "upstream": {
+        "host": "192.168.1.50",
+        "port": 502,
+        "timeoutMs": 3000
+      },
+      "cache": {
+        "enabled": true,
+        "ttlMs": 500
+      },
+      "limits": {
+        "maxClients": 10,
+        "minDelayBetweenUpstreamRequestsMs": 20
+      },
+      "writes": {
+        "enabled": true
+      }
+    },
+    {
+      "name": "device-51",
+      "listen": {
+        "host": "0.0.0.0",
+        "port": 1503
+      },
+      "upstream": {
+        "host": "192.168.1.51",
+        "port": 502,
+        "timeoutMs": 3000
+      },
+      "cache": {
+        "enabled": true,
+        "ttlMs": 500
+      },
+      "limits": {
+        "maxClients": 10,
+        "minDelayBetweenUpstreamRequestsMs": 20
+      },
+      "writes": {
+        "enabled": true
+      }
+    }
+  ]
+}
+

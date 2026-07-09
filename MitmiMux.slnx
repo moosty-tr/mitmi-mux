@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Mitmi.Mux/Mitmi.Mux.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mitmi.Mux.Tests/Mitmi.Mux.Tests.csproj" />
+  </Folder>
+</Solution>
+
