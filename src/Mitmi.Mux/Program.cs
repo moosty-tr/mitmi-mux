@@ -17,11 +17,17 @@ public static class Program
             return 2;
         }
 
+        if (commandLine!.HelpRequested)
+        {
+            Console.WriteLine(CommandLineOptions.Usage);
+            return 0;
+        }
+
         MuxOptions options;
         try
         {
             options = await ConfigLoader.LoadAsync(
-                commandLine!.ConfigPath,
+                commandLine.ConfigPath,
                 CancellationToken.None).ConfigureAwait(false);
         }
         catch (Exception exception) when (

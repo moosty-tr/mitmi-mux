@@ -36,6 +36,12 @@ Do not use it as:
 - .NET 10 SDK to build and test.
 - A Modbus TCP client and server/device for end-to-end use.
 
+## Status
+
+The current v0.1 service is implemented, simulator/integration-tested, and
+packaged as a local Windows x64 release archive. Validate writes only with a
+simulator or an approved device/address where mutation is known to be safe.
+
 ## Configuration
 
 By default, `mitmi-mux` reads `mitmi-mux.json` from the current directory. Use
@@ -138,6 +144,7 @@ An invalid, disconnected, or timed-out established upstream exchange returns
 
 ```powershell
 dotnet test MitmiMux.slnx
+.\scripts\Invoke-ReleaseSmokeTest.ps1
 ```
 
 The suite contains codec and policy tests, a small protocol-level test server
@@ -158,6 +165,16 @@ For a manual check:
 6. Validate writes only against a simulator or a device where the selected
    address is known to be safe.
 
+Build a local Windows x64 release archive:
+
+```powershell
+.\scripts\Publish-Release.ps1 -Version 0.1.0
+```
+
+The release script creates `artifacts/release/mitmi-mux-v0.1.0-win-x64.zip`.
+By default the archive is self-contained and includes `mitmi-mux.exe`, the
+README, Apache-2.0 license, third-party notices, and the example configuration.
+
 ## MVP limitations
 
 - One in-flight request is processed per downstream connection. Additional
@@ -177,4 +194,3 @@ The internal concurrency and protocol invariants are documented in
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
-
